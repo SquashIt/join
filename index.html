@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<title>Squash It · Early access in Egypt</title>
+<meta name="description" content="Squash It brings Egypt's players, coaches and parents together: training calendars, team sessions, progress reports and coach bookings. Join the Android test.">
+<meta name="theme-color" content="#0F432F">
+<meta property="og:title" content="Squash It · Join the early access">
+<meta property="og:description" content="Training calendars, team sessions, progress reports and coach bookings for Egypt's squash community. Join the Android test.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Squash It Egypt"><img src="assets/icon.png" alt="" width="34" height="34"><span class="brand-name">SQUASH IT<i></i><small>EGYPT</small></span></a>
+  <nav class="top-links">
+    <a href="#roles" data-i18n="nav.roles">Who it's for</a>
+    <a href="#week" data-i18n="nav.week">A week</a>
+    <a href="#faq" data-i18n="nav.faq">Questions</a>
+  </nav>
+  <div class="top-actions">
+    <button class="lang" id="lang" type="button" aria-label="Switch language"><span lang="ar">عربي</span></button>
+    <a class="btn btn-small" href="#join" data-i18n="nav.join">Join the test</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO: a live rally on a squash court drawn in perspective -->
+<section class="hero">
+  <canvas id="court" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="kicker"><span class="dot-live"></span><span data-i18n="hero.kicker">Android early access is open · Egypt</span></p>
+    <h1 data-i18n="hero.title">Egypt is the home of world squash.<br><em>Now it has an app to match.</em></h1>
+    <p class="lede" data-i18n="hero.lede">Training calendars, team sessions, attendance, progress reports and coach bookings, for players, coaches and parents. We're letting the first testers in on Google Play.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#join"><span data-i18n="hero.cta">Get early access</span>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="link-ios" href="https://apps.apple.com/app/id6843745777" target="_blank" rel="noopener" data-i18n="hero.ios">On iPhone? It's already on the App Store</a>
+    </div>
+    <p class="counter" id="counter" hidden><strong id="counter-n">0</strong> <span data-i18n="hero.counter">people are already on the list</span></p>
+  </div>
+  <div class="hero-hud" aria-hidden="true">
+    <span class="hud-rally"><span data-i18n="hud.rally">Rally</span> <b id="rally">0</b></span>
+    <span class="hud-hint" data-i18n="hud.hint">Tap the front wall to aim the next shot</span>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="roles" id="roles">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="roles.eyebrow">One app, three sides of the glass</p>
+      <h2 data-i18n="roles.title">Built for everyone around the court.</h2>
+    </div>
+
+    <div class="roles-grid">
+      <div class="roles-copy reveal">
+        <div class="tabs" role="tablist" id="tabs">
+          <span class="tab-ink" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-role="player" data-i18n="role.player">Player</button>
+          <button role="tab" aria-selected="false" data-role="coach" data-i18n="role.coach">Coach</button>
+          <button role="tab" aria-selected="false" data-role="parent" data-i18n="role.parent">Parent</button>
+        </div>
+
+        <div class="role-panel" data-panel="player">
+          <h3 data-i18n="player.h">Know what's next, and see yourself improve.</h3>
+          <ul class="ticks">
+            <li data-i18n="player.1">Every team session, private lesson and solo workout in one calendar</li>
+            <li data-i18n="player.2">A Player Card with your ranking, age group, racket and playing style</li>
+            <li data-i18n="player.3">Coach reports scored shot by shot, month after month</li>
+            <li data-i18n="player.4">Find a coach or a hitting partner near you</li>
+          </ul>
+        </div>
+        <div class="role-panel" data-panel="coach" hidden>
+          <h3 data-i18n="coach.h">Run your squads without the WhatsApp chaos.</h3>
+          <ul class="ticks">
+            <li data-i18n="coach.1">Teams, sessions and invites that reach every player at once</li>
+            <li data-i18n="coach.2">Attendance in seconds, straight from the side of the court</li>
+            <li data-i18n="coach.3">Monthly and quarterly reports that track each shot over time</li>
+            <li data-i18n="coach.4">Share notes with the other coaches of the same player</li>
+          </ul>
+        </div>
+        <div class="role-panel" data-panel="parent" hidden>
+          <h3 data-i18n="parent.h">Follow your child's squash, without the guesswork.</h3>
+          <ul class="ticks">
+            <li data-i18n="parent.1">See your child's calendar, and add or change sessions</li>
+            <li data-i18n="parent.2">Book a private session with their coach directly</li>
+            <li data-i18n="parent.3">Read every progress report the coach writes</li>
+            <li data-i18n="parent.4">Keep their Player Card up to date; they get a notification</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phone built in HTML, in the app's own look -->
+      <div class="phone-stage reveal" id="stage">
+        <div class="phone" id="phone">
+          <div class="phone-notch"></div>
+          <div class="screen">
+            <div class="app-bar">
+              <span class="app-logo"><img src="assets/icon.png" alt=""></span>
+              <span class="app-name">SQUASH IT<i></i></span>
+              <span class="app-icons"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></span>
+            </div>
+
+            <div class="toast" id="toast"><span class="toast-dot"></span><span id="toast-text"></span></div>
+
+            <!-- player -->
+            <div class="scr" data-screen="player">
+              <p class="scr-date" data-date></p>
+              <p class="scr-title" data-i18n="role.player">Player</p>
+              <div class="next">
+                <span class="pill" data-i18n="app.next">NEXT UP</span>
+                <div class="next-rot" id="next-rot"></div>
+              </div>
+              <div class="stats">
+                <div><b data-count="4">0</b><span data-i18n="app.next7">Next 7 days</span></div>
+                <div><b data-count="2">0</b><span data-i18n="app.team">Team sessions</span></div>
+                <div><b data-count="1">0</b><span data-i18n="app.private">Private</span></div>
+              </div>
+              <p class="scr-sub" data-i18n="app.progress">My progress</p>
+              <div class="bars">
+                <div class="bar"><span data-i18n="shot.drop">Forehand drop</span><i style="--v:.72"></i><b>7.2</b></div>
+                <div class="bar"><span data-i18n="shot.length">Backhand length</span><i style="--v:.64"></i><b>6.4</b></div>
+                <div class="bar"><span data-i18n="shot.move">Movement</span><i style="--v:.81"></i><b>8.1</b></div>
+              </div>
+            </div>
+
+            <!-- coach -->
+            <div class="scr" data-screen="coach" hidden>
+              <p class="scr-date" data-date></p>
+              <p class="scr-title" data-i18n="role.coach">Coach</p>
+              <div class="next">
+                <span class="pill" data-i18n="app.today">TODAY · 5:00 PM</span>
+                <p class="next-h" data-i18n="app.squad">U15 squad · Court 3</p>
+                <p class="next-s"><span id="present">0</span>/6 <span data-i18n="app.present">here</span></p>
+              </div>
+              <p class="scr-sub" data-i18n="app.attendance">Attendance</p>
+              <ul class="roster" id="roster">
+                <li><span class="av">YH</span>Youssef H.<i></i></li>
+                <li><span class="av">MA</span>Malak A.<i></i></li>
+                <li><span class="av">OS</span>Omar S.<i></i></li>
+                <li><span class="av">NF</span>Nadine F.<i></i></li>
+                <li><span class="av">KR</span>Karim R.<i></i></li>
+                <li><span class="av">LE</span>Laila E.<i></i></li>
+              </ul>
+            </div>
+
+            <!-- parent -->
+            <div class="scr" data-screen="parent" hidden>
+              <p class="scr-date" data-date></p>
+              <p class="scr-title" data-i18n="app.childweek">Malak's week</p>
+              <div class="week-mini">
+                <div class="wm"><b data-i18n="d.sat">Sat</b><span class="ev ev-team" data-i18n="ev.team">Team · 6 PM</span></div>
+                <div class="wm"><b data-i18n="d.sun">Sun</b></div>
+                <div class="wm"><b data-i18n="d.mon">Mon</b><span class="ev ev-own" data-i18n="ev.gym">Gym · 4 PM</span></div>
+                <div class="wm"><b data-i18n="d.tue">Tue</b><span class="ev ev-team" data-i18n="ev.team">Team · 6 PM</span></div>
+                <div class="wm"><b data-i18n="d.wed">Wed</b><span class="ev ev-new" id="booked" data-i18n="ev.private">Private · 7 PM</span></div>
+              </div>
+              <button class="fake-btn" id="book-btn" type="button" tabindex="-1" data-i18n="app.book">Book a session with Coach Nour</button>
+              <div class="report-card">
+                <span class="pill pill-soft" data-i18n="app.report">NEW REPORT</span>
+                <p><span data-i18n="shot.drop">Forehand drop</span> <b>6 → 7</b></p>
+              </div>
+            </div>
+
+            <nav class="app-nav">
+              <span class="on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8h-5v-5H9v5H4z"/></svg><em data-i18n="nav.home">Home</em></span>
+              <span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg><em data-i18n="nav.calendar">Calendar</em></span>
+              <span><svg viewBox="0 0 24 24"><circle cx="10" cy="9" r="5"/><path d="m7 13-4 6"/><circle cx="17" cy="17" r="2"/></svg><em data-i18n="nav.book">Book</em></span>
+              <span><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 6-4s5 1 6 4m0-4c3 0 5 1 6 4"/></svg><em data-i18n="nav.connections">Connections</em></span>
+              <span><svg viewBox="0 0 24 24"><path d="M4 9h16l-1 11H5zM8 9V7a4 4 0 0 1 8 0v2"/></svg><em data-i18n="nav.market">Market</em></span>
+            </nav>
+          </div>
+        </div>
+        <div class="phone-shadow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A WEEK: Saturday-first, the Egyptian week -->
+<section class="week" id="week">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="week.eyebrow">Saturday to Friday</p>
+      <h2 data-i18n="week.title">A week of squash, on Squash It.</h2>
+    </div>
+  </div>
+  <ol class="days" id="days">
+    <li data-dow="6"><span class="day" data-i18n="d.saturday">Saturday</span><p data-i18n="w.sat">Coach Nour opens the weekend squad session. Twelve players get the invite at once.</p></li>
+    <li data-dow="0"><span class="day" data-i18n="d.sunday">Sunday</span><p data-i18n="w.sun">Omar adds a solo ghosting session to his own calendar, next to his team sessions.</p></li>
+    <li data-dow="1"><span class="day" data-i18n="d.monday">Monday</span><p data-i18n="w.mon">Attendance is taken in thirty seconds, from the side of the court.</p></li>
+    <li data-dow="2"><span class="day" data-i18n="d.tuesday">Tuesday</span><p data-i18n="w.tue">A mother books a private lesson with her daughter's coach. No phone tag.</p></li>
+    <li data-dow="3"><span class="day" data-i18n="d.wednesday">Wednesday</span><p data-i18n="w.wed">The monthly report arrives: forehand drop up from 6 to 7.</p></li>
+    <li data-dow="4"><span class="day" data-i18n="d.thursday">Thursday</span><p data-i18n="w.thu">Two coaches of the same player share their reports before a tournament.</p></li>
+    <li data-dow="5"><span class="day" data-i18n="d.friday">Friday</span><p data-i18n="w.fri">A barely used racket finds a new owner in the Market. Rest day.</p></li>
+  </ol>
+</section>
+
+<!-- HOW THE TEST WORKS -->
+<section class="steps">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="steps.eyebrow">How the test works</p>
+      <h2 data-i18n="steps.title">Three steps, then you're on court.</h2>
+    </div>
+    <ol class="step-list">
+      <li class="reveal"><span class="n">1</span><h3 data-i18n="s1.h">Leave your Google account</h3><p data-i18n="s1.p">Google Play only lets testers in by the email of the Google account on their phone.</p></li>
+      <li class="reveal"><span class="n">2</span><h3 data-i18n="s2.h">We add you and email the link</h3><p data-i18n="s2.p">We add you to the Squash It test on Google Play and send you the link to join.</p></li>
+      <li class="reveal"><span class="n">3</span><h3 data-i18n="s3.h">Install, play, tell us</h3><p data-i18n="s3.p">Use it with your squad for real. Anything that feels off, tell us; we read every message.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- JOIN FORM -->
+<section class="join" id="join">
+  <div class="wrap join-grid">
+    <div class="join-copy reveal">
+      <p class="eyebrow eyebrow-light" data-i18n="join.eyebrow">Early access</p>
+      <h2 data-i18n="join.title">Be one of the first on court.</h2>
+      <p data-i18n="join.p">Testers shape what we build next. It takes thirty seconds, and you can leave the test whenever you like.</p>
+      <div class="ball-mark" aria-hidden="true"><span></span><span></span></div>
+    </div>
+
+    <form class="card form reveal" id="form" novalidate>
+      <div class="form-body" id="form-body">
+        <label class="field">
+          <span data-i18n="f.name">Your name</span>
+          <input name="name" autocomplete="name" required maxlength="80" data-i18n-ph="f.name.ph" placeholder="Malak Adel">
+        </label>
+
+        <fieldset class="field">
+          <legend data-i18n="f.role">I'm a</legend>
+          <div class="seg" data-name="role">
+            <span class="seg-ink"></span>
+            <button type="button" data-v="player" aria-pressed="true" data-i18n="role.player">Player</button>
+            <button type="button" data-v="coach" aria-pressed="false" data-i18n="role.coach">Coach</button>
+            <button type="button" data-v="parent" aria-pressed="false" data-i18n="role.parent">Parent</button>
+            <button type="button" data-v="club" aria-pressed="false" data-i18n="role.club">Club</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend data-i18n="f.phone">My phone</legend>
+          <div class="seg" data-name="os">
+            <span class="seg-ink"></span>
+            <button type="button" data-v="android" aria-pressed="true">Android</button>
+            <button type="button" data-v="iphone" aria-pressed="false">iPhone</button>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span id="email-label" data-i18n="f.email.android">Google account email</span>
+          <input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@gmail.com" dir="ltr">
+          <small id="email-hint" data-i18n="f.hint.android">The one signed in to Play Store on your phone.</small>
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="f.city">City</span> <small data-i18n="f.optional">(optional)</small></span>
+          <input name="city" list="cities" maxlength="60" autocomplete="address-level2" data-i18n-ph="f.city.ph" placeholder="Cairo">
+          <datalist id="cities"></datalist>
+        </label>
+
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <button class="btn btn-block" type="submit" id="submit">
+          <span data-i18n="f.submit">Join the test</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+        <p class="fine"><span data-i18n="f.fine">We only use your details to invite you and to ask how testing went.</span> <a href="https://squashit.github.io/legal/privacy.html" target="_blank" rel="noopener" data-i18n="f.privacy">Privacy</a></p>
+      </div>
+
+      <div class="done" id="done" hidden>
+        <svg class="done-ball" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring" cx="60" cy="60" r="52"/>
+          <circle cx="60" cy="60" r="30" fill="#151a17"/>
+          <circle cx="51" cy="52" r="4.5" fill="#FFD43B"/><circle cx="66" cy="68" r="4.5" fill="#FFD43B"/>
+        </svg>
+        <h3 data-i18n="done.h">You're on the list.</h3>
+        <p id="done-p"></p>
+        <a class="btn" id="done-cta" target="_blank" rel="noopener" hidden></a>
+        <button type="button" class="text-btn" id="again" data-i18n="done.again">Add someone else</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="faq.eyebrow">Questions</p>
+      <h2 data-i18n="faq.title">Before you sign up.</h2>
+    </div>
+    <details class="reveal"><summary data-i18n="q1">Does the test cost anything?</summary><p data-i18n="a1">No. Testing is free, and the app is free to download.</p></details>
+    <details class="reveal"><summary data-i18n="q2">Why do you need my Google account email?</summary><p data-i18n="a2">Google Play only opens a test to the Google accounts on its list. Use the account that's signed in to Play Store on your Android phone. It doesn't have to end in gmail.com.</p></details>
+    <details class="reveal"><summary data-i18n="q3">I have an iPhone. Can I join?</summary><p data-i18n="a3">You don't need to wait: Squash It is already on the App Store. Sign up here anyway if you'd like to hear about new features first.</p></details>
+    <details class="reveal"><summary data-i18n="q4">Is it for beginners too?</summary><p data-i18n="a4">Yes. From a first lesson to the national rankings, for players, coaches and parents. Accounts are for people aged 13 and over.</p></details>
+    <details class="reveal"><summary data-i18n="q5">Can I leave the test?</summary><p data-i18n="a5">Any time, from the Google Play test page. Your Squash It account stays yours.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="assets/logo.png" alt="Squash It Egypt" width="130" height="49">
+    <nav>
+      <a href="https://squashit.github.io/legal/" target="_blank" rel="noopener" data-i18n="foot.help">Help</a>
+      <a href="https://squashit.github.io/legal/terms.html" target="_blank" rel="noopener" data-i18n="foot.terms">Terms</a>
+      <a href="https://squashit.github.io/legal/privacy.html" target="_blank" rel="noopener" data-i18n="foot.privacy">Privacy</a>
+      <a href="mailto:squashit10@gmail.com">squashit10@gmail.com</a>
+    </nav>
+    <p class="made" data-i18n="foot.made">Made in Cairo, for the squash community in Egypt.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

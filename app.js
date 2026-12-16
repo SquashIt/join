@@ -65,6 +65,8 @@
     'f.name': 'اسمك', 'f.name.ph': 'ملك عادل', 'f.role': 'أنا', 'f.phone': 'هاتفي',
     'f.email.android': 'بريد حساب Google', 'f.email.iphone': 'بريدك الإلكتروني',
     'f.hint.android': 'الحساب المسجَّل في Play Store على هاتفك.', 'f.hint.iphone': 'سنرسل لك الأخبار والمزايا الجديدة أولًا.',
+    'f.wa': 'رقم واتساب', 'f.wa.hint': 'سنرسل لك رابط الدعوة هنا أيضًا.',
+    'err.wa': 'رقم واتساب هذا لا يبدو صحيحًا.',
     'f.city': 'المدينة', 'f.optional': '(اختياري)', 'f.city.ph': 'القاهرة',
     'f.submit': 'انضم للتجربة', 'f.fine': 'نستخدم بياناتك فقط لدعوتك ولسؤالك عن تجربتك.', 'f.privacy': 'الخصوصية',
     'err.name': 'اكتب اسمك (حرفان على الأقل).', 'err.email': 'هذا البريد الإلكتروني لا يبدو صحيحًا.',
@@ -88,6 +90,7 @@
     'f.email.android': 'Google account email', 'f.email.iphone': 'Your email',
     'f.hint.android': 'The one signed in to Play Store on your phone.', 'f.hint.iphone': "We'll tell you about new features first.",
     'err.name': 'Add your name (at least 2 letters).', 'err.email': "That email doesn't look right.",
+    'err.wa': "That WhatsApp number doesn't look right.",
     'err.net': "We couldn't reach the server. Check your connection and try again.",
     'done.android': "We'll add {email} to the Google Play test and email you the link to join. If we've already added you, this opens the test.",
     'done.android.cta': 'Open the test on Google Play',
@@ -483,22 +486,39 @@
   const source = new URLSearchParams(location.search).get('ref') || new URLSearchParams(location.search).get('utm_source') || 'landing';
   let lastDone = null;
 
+  // Egyptian numbers (01x...) become +20...; other countries need their + code.
+  function waNumber(raw) {
+    const s = String(raw).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s().-]/g, '');
+    let n = s.startsWith('+') ? s.slice(1) : s.startsWith('00') ? s.slice(2) : s;
+    if (!/^\d+$/.test(n)) return null;
+    if (!s.startsWith('+') && !s.startsWith('00')) {
+      if (/^01[0125]\d{8}$/.test(n)) n = '2' + n;
+      else if (/^1[0125]\d{8}$/.test(n)) n = '20' + n;
+      else if (!/^20\d{10}$/.test(n)) return null;
+    }
+    if (n.startsWith('20') && !/^201[0125]\d{8}$/.test(n)) return null;
+    return n.length >= 8 && n.length <= 15 ? '+' + n : null;
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault(); err.hidden = true;
     if (form.website.value) return; // bots fill hidden fields
     const name = form.name.value.trim(), email = form.email.value.trim(), city = form.city.value.trim();
     if (name.length < 2) return showError(t('err.name'), form.name);
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return showError(t('err.email'), form.email);
+    const whatsapp = waNumber(form.whatsapp.value);
+    if (!whatsapp) return showError(t('err.wa'), form.whatsapp);
     const btn = $('#submit'); btn.classList.add('busy');
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/join_early_access`, {
         method: 'POST',
         headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_email: email, p_full_name: name, p_role: val('role'), p_phone_os: val('os'), p_city: city || null, p_language: lang, p_source: source }),
+        body: JSON.stringify({ p_email: email, p_full_name: name, p_role: val('role'), p_phone_os: val('os'), p_city: city || null, p_whatsapp: whatsapp, p_language: lang, p_source: source }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         if (/email/.test(body.message || '')) return showError(t('err.email'), form.email);
+        if (/whatsapp/.test(body.message || '')) return showError(t('err.wa'), form.whatsapp);
         if (/name/.test(body.message || '')) return showError(t('err.name'), form.name);
         throw new Error(body.message || res.status);
       }
